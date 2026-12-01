@@ -7,7 +7,7 @@
  *    - Sujal Verma: résumé ("my_resume.pdf")
  *    - Aman Jain: expertise and languages (Python, Java) sent by the client
  *    - Tushar Jain: résumé ("Tushar Jain Resume.pdf")
- *    - Raghvendra Singh: name, "founder" and LinkedIn URL from the client
+ *    - Raghvendra Singh: name, "founder", LinkedIn URL and skills from the client
  *  LinkedIn profiles could not be read (LinkedIn blocks automated access),
  *  so nothing on this page comes from LinkedIn except the URLs.
  *
@@ -41,8 +41,18 @@ export const team: TeamMember[] = [
     name: "Raghvendra Singh",
     role: "Founder & Project Manager",
     credentials: [],
-    bio: "Founder of Outnext. Runs projects end to end and is the creative mind behind the company's supply chain management work.",
-    expertise: ["Project management", "Supply chain management", "Business strategy", "Leadership"],
+    bio: "Founder of Outnext. Runs projects end to end, leads branding and visual design, and is the creative mind behind the company's supply chain management work.",
+    expertise: [
+      "Branding",
+      "Logo design",
+      "Brand analysis",
+      "Market analysis",
+      "Graphic design",
+      "Visual design",
+      "Image manipulation",
+      "Typography",
+      "Design thinking",
+    ],
     photo: "/images/team/raghvendra-singh.jpg",
     linkedin: "https://www.linkedin.com/in/raghvendra-singh-gostuds/",
     links: [],
