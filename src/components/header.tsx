@@ -54,7 +54,7 @@ export function Header() {
         Skip to content
       </a>
       <div className="container-x flex h-16 items-center justify-between gap-6">
-        <Logo onClick={() => setOpen(false)} showPending />
+        <Logo onClick={() => setOpen(false)} />
 
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-1">

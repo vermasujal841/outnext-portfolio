@@ -1,9 +1,7 @@
 import { CtaBand } from "@/components/cta-band";
-import { PendingBlock } from "@/components/pending";
 import { ProjectRow } from "@/components/project-card";
 import { PageHeader } from "@/components/section";
 import { projects } from "@/content/projects";
-import { showPlaceholders } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -14,8 +12,7 @@ export const metadata = pageMetadata({
 });
 
 export default function WorkPage() {
-  const list = projects.filter((p) => p.ready || showPlaceholders);
-  const readyCount = projects.filter((p) => p.ready).length;
+  const list = projects.filter((p) => p.ready);
 
   return (
     <>
@@ -26,14 +23,6 @@ export default function WorkPage() {
       />
 
       <section className="container-x section" aria-label="Projects">
-        {readyCount === 0 && showPlaceholders ? (
-          <PendingBlock
-            label="real projects"
-            hint="No project is marked ready yet. Unfilled fields below show as Pending. Complete projects in src/content/projects.ts and set ready: true (see ASSET_REGISTER.md for the fields needed)."
-            className="mb-16"
-          />
-        ) : null}
-
         {list.length ? (
           <div className="space-y-20 md:space-y-28">
             {list.map((p, i) => (

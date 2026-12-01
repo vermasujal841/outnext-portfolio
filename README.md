@@ -36,24 +36,18 @@ All text and data is in `src/content/`. You shouldn't need to touch the componen
 | `src/lib/contact-schema.ts`   | Contact form options (budget ranges, timelines) and validation             |
 | `public/images/team/`         | Team portraits (800 × 1000 px, 4:5)                                        |
 
-## Placeholders
+## Empty values
 
-Anything not yet provided is set to `PENDING` in the content files, so nothing is invented. By default
-these are hidden: the site simply leaves out anything without real content.
-
-- To fill one, replace `PENDING` with the real value.
-- While editing, set `NEXT_PUBLIC_SHOW_PLACEHOLDERS=true` in `.env.local` to see every unfilled slot as a
-  yellow dashed **"Pending: …"** marker.
-
-The full list of what's pending is in `ASSET_REGISTER.md`.
+Optional content fields can be `null`. The site leaves out anything that's empty, so nothing is invented
+and no placeholder text ever appears.
 
 ## Adding a project (case study)
 
 1. Put images in `public/images/work/<project-slug>/`.
-2. In `src/content/projects.ts`, fill every field of a slot (or add a new one) and set `ready: true`.
+2. In `src/content/projects.ts`, add an entry and set `ready: true`.
 3. Only add results that were actually measured.
 
-Ready projects are added to the sitemap automatically; placeholder slots are `noindex` and excluded.
+Only projects with `ready: true` appear on the site and in the sitemap.
 
 ## Contact form
 
@@ -88,7 +82,6 @@ Vercel is the simplest option: import the repository, add the environment variab
 
 - [ ] All items in `ASSET_REGISTER.md` section 3 provided
 - [ ] `NEXT_PUBLIC_SITE_URL` set to the real domain
-- [ ] `NEXT_PUBLIC_SHOW_PLACEHOLDERS` not set to `true` in production
 - [ ] Resend configured and a test enquiry received
 - [ ] Privacy notice reviewed by your legal adviser or CA
 - [ ] Site submitted to Google Search Console

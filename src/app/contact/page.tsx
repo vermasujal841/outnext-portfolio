@@ -1,6 +1,5 @@
 import { ContactForm } from "@/components/contact-form";
 import { MapEmbed } from "@/components/map-embed";
-import { Pending } from "@/components/pending";
 import { PageHeader } from "@/components/section";
 import { company, contact, social, whatsappHref } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
@@ -41,46 +40,42 @@ export default function ContactPage() {
           <div>
             <h2 className="t-h3">Prefer to talk directly?</h2>
             <dl className="mt-6 divide-y divide-line border-y border-line">
-              <div className="flex items-center justify-between gap-4 py-4">
-                <dt className="t-small text-faint">WhatsApp</dt>
-                <dd>
-                  {wa ? (
+              {wa ? (
+                <div className="flex items-center justify-between gap-4 py-4">
+                  <dt className="t-small text-faint">WhatsApp</dt>
+                  <dd>
                     <a href={wa} target="_blank" rel="noopener noreferrer" className="text-ink underline decoration-line-strong underline-offset-4 hover:text-signal">
                       Chat on WhatsApp
                     </a>
-                  ) : (
-                    <Pending label="WhatsApp number" />
-                  )}
-                </dd>
-              </div>
-              <div className="flex items-center justify-between gap-4 py-4">
-                <dt className="t-small text-faint">Email</dt>
-                <dd>
-                  {contact.email ? (
+                  </dd>
+                </div>
+              ) : null}
+              {contact.email ? (
+                <div className="flex items-center justify-between gap-4 py-4">
+                  <dt className="t-small text-faint">Email</dt>
+                  <dd>
                     <a href={`mailto:${contact.email}`} className="text-ink underline decoration-line-strong underline-offset-4 hover:text-signal">
                       {contact.email}
                     </a>
-                  ) : (
-                    <Pending label="company email" />
-                  )}
-                </dd>
-              </div>
-              <div className="flex items-center justify-between gap-4 py-4">
-                <dt className="t-small text-faint">Phone</dt>
-                <dd>
-                  {contact.phone ? (
+                  </dd>
+                </div>
+              ) : null}
+              {contact.phone ? (
+                <div className="flex items-center justify-between gap-4 py-4">
+                  <dt className="t-small text-faint">Phone</dt>
+                  <dd>
                     <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="text-ink underline decoration-line-strong underline-offset-4 hover:text-signal">
                       {contact.phone}
                     </a>
-                  ) : (
-                    <Pending label="phone number" />
-                  )}
-                </dd>
-              </div>
-              <div className="flex items-center justify-between gap-4 py-4">
-                <dt className="t-small text-faint">Hours</dt>
-                <dd className="text-ink">{contact.hours ?? <Pending label="business hours" />}</dd>
-              </div>
+                  </dd>
+                </div>
+              ) : null}
+              {contact.hours ? (
+                <div className="flex items-center justify-between gap-4 py-4">
+                  <dt className="t-small text-faint">Hours</dt>
+                  <dd className="text-ink">{contact.hours}</dd>
+                </div>
+              ) : null}
             </dl>
             {socials.length ? (
               <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 t-small">
@@ -92,9 +87,7 @@ export default function ContactPage() {
                   </li>
                 ))}
               </ul>
-            ) : (
-              <Pending label="social media links" className="mt-5" />
-            )}
+            ) : null}
           </div>
 
           <div>

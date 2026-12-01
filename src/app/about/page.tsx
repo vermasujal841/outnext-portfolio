@@ -1,10 +1,9 @@
 import { ButtonLink } from "@/components/button";
 import { CtaBand } from "@/components/cta-band";
-import { Pending } from "@/components/pending";
 import { PageHeader } from "@/components/section";
 import { TeamCard, isMemberVisible } from "@/components/team-card";
 import { about, pillars } from "@/content/company";
-import { company, showPlaceholders } from "@/content/site";
+import { company } from "@/content/site";
 import { team } from "@/content/team";
 import { pageMetadata } from "@/lib/seo";
 
@@ -35,15 +34,10 @@ export default function AboutPage() {
           {about.intro ? (
             about.intro.split("\n\n").map((para) => <p key={para}>{para}</p>)
           ) : (
-            <>
-              <Pending label="company introduction in your words (2–3 sentences)" />
-              <p className="mt-5">
-                <strong>{company.legalName}</strong> is a registered company in Rajasthan, India (CIN{" "}
-                <span className="font-mono text-[0.9375rem]">{company.cin}</span>). We are a software engineering and
-                product development company: we build technology products and solve business problems through software,
-                rather than offering marketing or design alone.
-              </p>
-            </>
+            <p>
+              <strong>{company.legalName}</strong> is a registered company in Rajasthan, India (CIN{" "}
+              <span className="font-mono text-[0.9375rem]">{company.cin}</span>).
+            </p>
           )}
         </div>
       </section>
@@ -111,14 +105,6 @@ export default function AboutPage() {
                 <span>{j.text}</span>
               </li>
             ))}
-            {showPlaceholders ? (
-              <li className="grid grid-cols-[5rem_1fr] gap-6 border-t border-line py-5">
-                <span className="text-faint">—</span>
-                <span>
-                  <Pending label="further milestones (real dates and events only)" />
-                </span>
-              </li>
-            ) : null}
           </ol>
         </div>
       </section>

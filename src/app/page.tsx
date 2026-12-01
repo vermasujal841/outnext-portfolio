@@ -3,7 +3,6 @@ import { ButtonLink } from "@/components/button";
 import { CtaBand } from "@/components/cta-band";
 import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
-import { PendingBlock } from "@/components/pending";
 import { ProcessTimeline } from "@/components/process-timeline";
 import { ProjectRow } from "@/components/project-card";
 import { SectionHeader } from "@/components/section";
@@ -14,7 +13,7 @@ import { credibility, faqs, hero, pillars, process, stack, testimonialCaption, t
 import { industries } from "@/content/industries";
 import { projects } from "@/content/projects";
 import { serviceCategories, totalServiceCount } from "@/content/services";
-import { company, showPlaceholders } from "@/content/site";
+import { company } from "@/content/site";
 import { team } from "@/content/team";
 import { faqJsonLd, pageMetadata } from "@/lib/seo";
 
@@ -26,7 +25,7 @@ export const metadata = pageMetadata({
 });
 
 export default function HomePage() {
-  const featured = projects.filter((p) => p.featured && (p.ready || showPlaceholders)).slice(0, 3);
+  const featured = projects.filter((p) => p.featured && p.ready).slice(0, 3);
   const members = team.filter(isMemberVisible);
   const answeredFaqs = faqs.filter((f): f is { q: string; a: string } => Boolean(f.a));
   const words = hero.headline.split(" ");
@@ -86,15 +85,6 @@ export default function HomePage() {
             </div>
           ))}
         </div>
-        {showPlaceholders ? (
-          <div className="container-x pb-8">
-            <PendingBlock
-              label="client logos and verified numbers"
-              hint="Add client logos (with permission) and real figures such as projects delivered. Until then this strip shows only verifiable facts."
-              className="py-4"
-            />
-          </div>
-        ) : null}
       </section>
 
       {/* Services */}
@@ -256,15 +246,6 @@ export default function HomePage() {
                 </figure>
               ))}
             </div>
-          </div>
-        </section>
-      ) : showPlaceholders ? (
-        <section className="border-t border-line" aria-label="Client testimonials (pending)">
-          <div className="container-x section-tight">
-            <PendingBlock
-              label="client testimonials"
-              hint="This section appears only once real testimonials are provided, each with the client's name, role, company and permission. It is hidden automatically when placeholders are switched off."
-            />
           </div>
         </section>
       ) : null}

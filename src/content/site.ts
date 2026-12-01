@@ -2,20 +2,11 @@
  * ─────────────────────────────────────────────────────────────────────────────
  *  SITE CONTENT: company facts, contact details, social links
  * ─────────────────────────────────────────────────────────────────────────────
- *  Every value set to `PENDING` has NOT been provided yet.
- *  While NEXT_PUBLIC_SHOW_PLACEHOLDERS=true, the site shows a clearly marked
- *  "Pending" slot wherever such a value is used. Set it to false before launch
- *  to hide every unfilled slot.
- *
- *  To fill a value, replace `PENDING` with the real value (a string).
+ *  Optional values can be `null`; the site leaves out anything that's empty.
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
-export const PENDING = null;
 export type Maybe<T> = T | null;
-
-/** Off by default. Set NEXT_PUBLIC_SHOW_PLACEHOLDERS=true locally to see unfilled slots while editing. */
-export const showPlaceholders = process.env.NEXT_PUBLIC_SHOW_PLACEHOLDERS === "true";
 
 /** Canonical origin: gostuds.com. NEXT_PUBLIC_SITE_URL overrides it (e.g. for a staging URL). */
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://gostuds.com").replace(/\/$/, "");
@@ -69,7 +60,7 @@ export const contact: {
 
 export type SocialLink = { label: string; href: Maybe<string> };
 
-/** Add only the profiles that exist. Leave href as PENDING until the URL is provided. */
+/** Add only the profiles that exist. */
 export const social: SocialLink[] = [
   { label: "LinkedIn", href: "https://www.linkedin.com/company/gostuds/" },
   { label: "Instagram", href: "https://www.instagram.com/gostudsofficial/" },

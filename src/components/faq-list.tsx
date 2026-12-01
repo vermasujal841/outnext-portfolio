@@ -1,10 +1,8 @@
 import type { Faq } from "@/content/company";
-import { showPlaceholders } from "@/content/site";
-import { Pending } from "./pending";
 
 /** FAQ as native <details>: accessible and works without JavaScript. */
 export function FaqList({ items }: { items: Faq[] }) {
-  const visible = items.filter((f) => f.a || showPlaceholders);
+  const visible = items.filter((f): f is Faq & { a: string } => Boolean(f.a));
   return (
     <div className="border-t border-line">
       {visible.map((f) => (
@@ -19,15 +17,11 @@ export function FaqList({ items }: { items: Faq[] }) {
             </span>
           </summary>
           <div className="pb-6 pr-12 text-muted">
-            {f.a ? (
-              <div className="max-w-[68ch] space-y-3">
-                {f.a.split("\n\n").map((para) => (
-                  <p key={para}>{para}</p>
-                ))}
-              </div>
-            ) : (
-              <Pending label="answer (business decision)" />
-            )}
+            <div className="max-w-[68ch] space-y-3">
+              {f.a.split("\n\n").map((para) => (
+                <p key={para}>{para}</p>
+              ))}
+            </div>
           </div>
         </details>
       ))}

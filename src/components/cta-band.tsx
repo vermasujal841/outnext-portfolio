@@ -1,6 +1,5 @@
 import { ButtonLink, buttonClass } from "./button";
 import { whatsappHref } from "@/content/site";
-import { Pending } from "./pending";
 
 export function CtaBand({
   title = "Have something to build?",
@@ -33,9 +32,7 @@ export function CtaBand({
               <a href={wa} target="_blank" rel="noopener noreferrer" className={buttonClass("secondary", "", "lg")}>
                 Chat on WhatsApp
               </a>
-            ) : (
-              <Pending label="WhatsApp number" className="self-start lg:self-end" />
-            )}
+            ) : null}
           </div>
         </div>
       </div>

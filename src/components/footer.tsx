@@ -1,12 +1,10 @@
 import Link from "next/link";
-import { company, contact, nav, showPlaceholders, social } from "@/content/site";
+import { company, contact, nav, social } from "@/content/site";
 import { serviceCategories } from "@/content/services";
-import { Pending } from "./pending";
 
 export function Footer() {
   const year = new Date().getFullYear();
   const socials = social.filter((s) => s.href);
-  const pendingSocials = social.filter((s) => !s.href);
 
   return (
     <footer className="border-t border-line bg-surface/40">
@@ -19,16 +17,12 @@ export function Footer() {
               <a className="text-ink hover:text-signal" href={`mailto:${contact.email}`}>
                 {contact.email}
               </a>
-            ) : (
-              <Pending label="company email" className="self-start" />
-            )}
+            ) : null}
             {contact.phone ? (
               <a className="text-ink hover:text-signal" href={`tel:${contact.phone.replace(/\s/g, "")}`}>
                 {contact.phone}
               </a>
-            ) : (
-              <Pending label="phone number" className="self-start" />
-            )}
+            ) : null}
           </div>
         </div>
 
@@ -70,22 +64,19 @@ export function Footer() {
           </ul>
         </nav>
 
-        {socials.length || showPlaceholders ? (
-        <div className="md:col-span-3">
-          <p className="t-label">Follow</p>
-          <ul className="mt-4 space-y-2.5 t-small">
-            {socials.map((s) => (
-              <li key={s.label}>
-                <a className="text-muted hover:text-ink" href={s.href!} target="_blank" rel="noopener noreferrer">
-                  {s.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          {pendingSocials.length ? (
-            <Pending label={`${pendingSocials.map((s) => s.label).join(", ")} links`} className="mt-1" />
-          ) : null}
-        </div>
+        {socials.length ? (
+          <div className="md:col-span-3">
+            <p className="t-label">Follow</p>
+            <ul className="mt-4 space-y-2.5 t-small">
+              {socials.map((s) => (
+                <li key={s.label}>
+                  <a className="text-muted hover:text-ink" href={s.href!} target="_blank" rel="noopener noreferrer">
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         ) : null}
       </div>
 
@@ -103,20 +94,14 @@ export function Footer() {
             <br />
             {company.registeredOffice.lines.join(", ")}
           </address>
-          {contact.grievanceContact || showPlaceholders ? (
+          {contact.grievanceContact ? (
             <div className="md:col-span-3">
               <span className="text-muted">Grievance contact</span>
               <br />
-              {contact.grievanceContact ? (
-                <>
-                  {contact.grievanceContact.name},{" "}
-                  <a href={`mailto:${contact.grievanceContact.email}`} className="hover:text-signal">
-                    {contact.grievanceContact.email}
-                  </a>
-                </>
-              ) : (
-                <Pending label="name" className="mt-1" />
-              )}
+              {contact.grievanceContact.name},{" "}
+              <a href={`mailto:${contact.grievanceContact.email}`} className="hover:text-signal">
+                {contact.grievanceContact.email}
+              </a>
             </div>
           ) : null}
           <p className="md:col-span-12">

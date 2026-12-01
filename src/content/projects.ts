@@ -7,7 +7,7 @@
  *  To add a project: put images in /public/images/work/<slug>/ (and any
  *  walkthrough video in /public/videos/work/<slug>/), add an entry below and
  *  set `ready: true` once every field is filled. Entries with `ready: false`
- *  show "Pending" markers, are excluded from the sitemap and carry `noindex`.
+ *  are not shown anywhere on the site.
  *  Never add results that weren't measured.
  * ─────────────────────────────────────────────────────────────────────────────
  */
