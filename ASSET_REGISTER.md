@@ -63,8 +63,8 @@ LinkedIn blocks automated reading, so profile details must be sent as text.
 | Raghvendra Singh (Founder & Project Manager) | Review bio and skills (drafted from a one-line brief) |
 | Sujal Verma (Co-founder) | Nothing (filled from résumé; phone and email deliberately not shown) |
 | Jaideep Singh (Co-founder) | Nothing |
-| Aman Jain (Co-founder) | LinkedIn |
-| Tushar Jain (Founding Engineer, UI/UX & Frontend) | Confirm the LinkedIn/GitHub URLs (taken from résumé display text) |
+| Aman Jain (Co-founder) | Nothing (no LinkedIn; GitHub github.com/Rykerzeeke) |
+| Tushar Jain (Founding Engineer, UI/UX & Frontend) | Nothing (LinkedIn and GitHub confirmed) |
 
 Per person, send:
 ```

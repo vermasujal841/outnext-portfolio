@@ -19,7 +19,7 @@
  *    raghvendra-singh.jpg  ← raghvendra-singh-original.jpg                    (black suit)
  * ─────────────────────────────────────────────────────────────────────────────
  */
-import { PENDING, type Maybe } from "./site";
+import type { Maybe } from "./site";
 
 export type TeamMember = {
   id: string;
@@ -77,8 +77,9 @@ export const team: TeamMember[] = [
     bio: "Designs system architecture, backend services and cloud infrastructure on AWS, with a focus on DevSecOps, CI/CD and automation.",
     expertise: ["System architecture", "System design", "Backend development", "Cloud (AWS)", "DevSecOps", "CI/CD", "Automation", "Python", "Java"],
     photo: "/images/team/aman-jain.jpg",
-    linkedin: PENDING,
-    links: [],
+    /** No LinkedIn profile (confirmed by the client) */
+    linkedin: null,
+    links: [{ label: "GitHub", href: "https://github.com/Rykerzeeke" }],
   },
   {
     id: "tushar-jain",

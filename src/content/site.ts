@@ -17,8 +17,8 @@ export type Maybe<T> = T | null;
 /** Off by default. Set NEXT_PUBLIC_SHOW_PLACEHOLDERS=true locally to see unfilled slots while editing. */
 export const showPlaceholders = process.env.NEXT_PUBLIC_SHOW_PLACEHOLDERS === "true";
 
-/** Canonical origin. PENDING: set NEXT_PUBLIC_SITE_URL to Outnext's real domain. */
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+/** Canonical origin: gostuds.com. NEXT_PUBLIC_SITE_URL overrides it (e.g. for a staging URL). */
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://gostuds.com").replace(/\/$/, "");
 
 export const company = {
   /** Brand name used in copy */
